@@ -1,0 +1,56 @@
+name: Publish Vault History 0.1.0 preview
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-preview.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    if: github.repository == 'tanishdt/obsidian-vault-timeline'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Validate tested source and download exact hosted Windows artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          tested=f0774640dcd83fefd89b24a05d8b8880dbcd518f
+          run=52379141851
+          git diff --exit-code "$tested" -- vault_history packaging launch.py run-linux.sh run-windows.cmd tests .github/workflows/test.yml
+          gh run view "$run" --repo "$GITHUB_REPOSITORY" --json conclusion,headSha --jq '.conclusion + " " + .headSha' | grep -Fx "success $tested"
+          mkdir -p release-assets
+          gh run download "$run" --repo "$GITHUB_REPOSITORY" --name VaultHistory-Windows-x64-preview --dir release-assets
+          old=release-assets/VaultHistory-Windows-x64-preview.zip
+          new=release-assets/VaultHistory-0.1.0-Windows-x64-preview.zip
+          printf '%s  %s\n' 75f0c08e35a0d916d659a731e7ca8474ef37a9baa7e3e0c486b8ee26b0ff6da5 "$old" | sha256sum -c -
+          mv "$old" "$new"
+          (cd release-assets && sha256sum VaultHistory-0.1.0-Windows-x64-preview.zip > SHA256SUMS.txt)
+          python3 - <<'PY'
+          import hashlib,zipfile
+          with zipfile.ZipFile("release-assets/VaultHistory-0.1.0-Windows-x64-preview.zip") as z:
+              assert z.testzip() is None
+              assert "VaultHistory.exe" in z.namelist()
+              engine=next(n for n in z.namelist() if n.endswith("restic.exe"))
+              assert hashlib.sha256(z.read(engine)).hexdigest()=="034b7bf67a23049d30d58ddf4fb318239726cc74728b80bff876de824f2fc786"
+          PY
+      - name: Publish immutable preview assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag=v0.1.0-preview
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release already exists; refusing to replace its assets"
+            exit 1
+          fi
+          gh release create "$tag" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Vault History 0.1.0 — Windows preview" --prerelease --notes-file docs/RELEASE-0.1.0-preview.md release-assets/VaultHistory-0.1.0-Windows-x64-preview.zip release-assets/SHA256SUMS.txt
+          gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json url,isDraft,isPrerelease,assets
