@@ -1,0 +1,12 @@
+[GNUPG:] NEWSIG
+gpg: Signature made Sun Sep 21 23:40:30 2025 IST
+gpg:                using RSA key CF8F18F2844575973F79D4E191A6868BD3F7A907
+[GNUPG:] KEY_CONSIDERED CF8F18F2844575973F79D4E191A6868BD3F7A907 0
+[GNUPG:] SIG_ID Emwfs325O0Cv+8JMpXzt3zSKKPw 2025-09-21 1758478230
+[GNUPG:] GOODSIG 91A6868BD3F7A907 Alexander Neumann <alexander@bumpern.de>
+gpg: Good signature from "Alexander Neumann <alexander@bumpern.de>" [unknown]
+[GNUPG:] VALIDSIG CF8F18F2844575973F79D4E191A6868BD3F7A907 2025-09-21 1758478230 0 4 0 1 10 00 CF8F18F2844575973F79D4E191A6868BD3F7A907
+[GNUPG:] TRUST_UNDEFINED 0 pgp
+gpg: WARNING: This key is not certified with a trusted signature!
+gpg:          There is no indication that the signature belongs to the owner.
+Primary key fingerprint: CF8F 18F2 8445 7597 3F79  D4E1 91A6 868B D3F7 A907

@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.venv/
+build/
+dist/
+*.spec
+*.sqlite*
+agent.key
+credential.dpapi
+*.sock
+
+# Engine executables are fetched and verified for CI; included in bundle only.
+bin/restic
+bin/restic.exe
+bin/*.bz2
+bin/*.zip

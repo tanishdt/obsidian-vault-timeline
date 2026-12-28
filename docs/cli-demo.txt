@@ -1,0 +1,3 @@
+Actual headless entry-point output (synthetic vault, no original catalog on recovery):
+CLI: first, second, deleted: complete complete complete
+Independent fresh catalog restored both earlier exact byte sequences; live source remains deleted.

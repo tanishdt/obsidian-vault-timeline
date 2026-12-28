@@ -1,0 +1,26 @@
+test_corruption_and_empty_source (test_faults.Faults.test_corruption_and_empty_source) ... ok
+test_link_block (test_faults.Faults.test_link_block) ... ok
+test_unknown_commit_reconciliation (test_faults.Faults.test_unknown_commit_reconciliation) ... ok
+test_01_changed_and_unchanged (test_vault_history.Integration.test_01_changed_and_unchanged) ... ok
+test_02_recover_versions_and_deleted_file (test_vault_history.Integration.test_02_recover_versions_and_deleted_file) ... ok
+test_03_full_manifest_restore (test_vault_history.Integration.test_03_full_manifest_restore) ... ok
+test_04_recovery_without_catalog (test_vault_history.Integration.test_04_recovery_without_catalog) ... ok
+test_05_preview_and_history (test_vault_history.Integration.test_05_preview_and_history) ... ok
+test_06_guards_and_forever (test_vault_history.Integration.test_06_guards_and_forever) ... ok
+test_07_source_readonly (test_vault_history.Integration.test_07_source_readonly) ... ok
+test_08_integrity (test_vault_history.Integration.test_08_integrity) ... ok
+test_09_policy_stale (test_vault_history.Integration.test_09_policy_stale) ... ok
+test_10_wrong_repo (test_vault_history.Integration.test_10_wrong_repo) ... ok
+test_11_expiry_disposable (test_vault_history.Integration.test_11_expiry_disposable) ... ok
+test_compare (test_vault_history.Pure.test_compare) ... ok
+test_guard (test_vault_history.Pure.test_guard) ... ok
+test_intervals (test_vault_history.Pure.test_intervals) ... ok
+test_paths (test_vault_history.Pure.test_paths) ... ok
+test_retention_boundary (test_vault_history.Pure.test_retention_boundary) ... ok
+test_scheduler (test_vault_history.Pure.test_scheduler) ... ok
+test_single_instance (test_vault_history.Pure.test_single_instance) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 116.533s
+
+OK

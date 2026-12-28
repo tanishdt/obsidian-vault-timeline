@@ -1,0 +1,6 @@
+{"fixture_bytes": 2106342802, "files": 5000, "note": "Large attachment is repeated random data, intentionally deduplicable; not representative of unique 2GiB."}
+{"step": "initial+full verified restore", "seconds": 21.967, "repository_bytes": 9504595, "result": {"state": "complete", "id": "e5edbeda4d1218720584ff6ccc0d302e2de7fbafa22b71e456f523f348d1df62"}}
+{"step": "unchanged", "seconds": 3.454, "repository_bytes": 9504595, "result": {"state": "unchanged", "id": "e5edbeda4d1218720584ff6ccc0d302e2de7fbafa22b71e456f523f348d1df62"}}
+{"step": "four notes changed", "seconds": 16.742, "repository_bytes": 9514149, "result": {"state": "complete", "id": "2a3661f1e0d4ab109a39ef1658dbee58a1601713d4d36702d342921935dfd0b2"}}
+{"step": "single file verified export", "seconds": 6.384, "repository_bytes": 9514149, "result": "Recovered-2a3661f1-1f5ee9b9e2"}
+{"step": "full data read", "seconds": 1.258, "repository_bytes": 9514149, "result": true}
