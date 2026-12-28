@@ -2,7 +2,7 @@
 
 **Versioned, local, encrypted backups for an Obsidian vault.** By Tanish Vijay • tanish.digital.
 
-This is a working development preview, not the finished/release-qualified Windows backup product. Use only a disposable folder until Windows integration, login, GUI, crash/restore and pilot gates pass. All development tests use disposable synthetic vaults.
+This is a working development preview, not the finished/release-qualified Windows backup product. Use only a disposable folder until the extended Windows startup, crash-recovery, safety and pilot gates pass. All development tests use disposable synthetic vaults.
 
 ## Why
 
@@ -17,7 +17,7 @@ Sync is not backup. If a Canvas is accidentally damaged and the mistake syncs, y
 - Directory tree, timeline, change list, file history, plain-text/Canvas preview and bounded unified diff. Full snapshot IDs, completeness labels and recovery-only access from an existing repository.
 - Safe recovery to a fresh directory, not in-place replacement. Verified full private staging, exact literal selection, no accidental wildcard expansion, original file names and relative paths preserved. The source is never edited by recovery.
 - Default Forever policy; optional days policy with preview, explicit consent, 24-hour grace, protected latest/cutoff predecessor, health/gap/clock checks and explicit-ID dry-run. Unknown and incomplete snapshots block expiry. No automatic prune or disk-pressure deletion.
-- Pinned upstream restic Linux and Windows executables, checked against signed upstream checksums and verified on load. Windows DPAPI credential storage and login startup code are included but are not Windows-qualified.
+- Pinned upstream restic Linux and Windows executables, checked against signed upstream checksums and verified on load. Windows DPAPI credential storage passed hosted acceptance; login startup code remains unqualified.
 - SQLite operational catalog is disposable for recovery: the encrypted repository and its separate password are sufficient for recovery using restic alone.
 
 ## Try a disposable vault
@@ -33,7 +33,9 @@ Choose a **synthetic local folder** and an empty backup folder outside it. Keep 
 
 ### Windows 11 x64
 
-Install Python 3.12 with Tk; run `py -3.12 packaging/fetch-engine.py` to fetch and verify the pinned restic binary, then run `run-windows.cmd` to launch the source preview. **Do not connect your actual vault yet.** The Windows CI/build script must be run on a Windows environment before relying on the app. To build an unsigned standalone preview on a disposable Windows runner:
+**[Download the tested Windows x64 preview ZIP](https://github.com/tanishdt/obsidian-vault-timeline/actions/runs/52379141851/artifacts/18084643180).** Extract both archive layers, keep the complete folder together, and run `VaultHistory.exe`. This is an unsigned development preview, not a signed installer. The [hosted qualification run](https://github.com/tanishdt/obsidian-vault-timeline/actions/runs/52379141851) passed Linux and Windows tests, Windows IPC and DPAPI, and the packaged native-window smoke (launch, close, reopen, retained agent, exact historical restore). Use a disposable vault only. The CI artifact expires after the retention period.
+
+For source development: install Python 3.12 with Tk; run `py -3.12 packaging/fetch-engine.py` to fetch and verify the pinned restic binary, then run `run-windows.cmd` to launch the source preview. **Do not connect your actual vault yet.** A real-device pilot and remaining safety gates are still required before relying on it. To build an unsigned standalone preview on a disposable Windows runner:
 
 ```powershell
 ./packaging/build-windows.ps1
@@ -63,11 +65,11 @@ The prototype uses **Python 3.12, Tk and SQLite**. The application and the repos
 
 The pinned restic 0.18.1 combination of `--force --parent --skip-if-unchanged` did **not** skip unchanged versions during qualification: forced reads override parent reuse and the engine committed duplicate tree IDs. Instead, Vault History independently hashes all source bytes and tracked metadata, skips a run only when the latest confirmed manifest matches, and invokes forced restic backup only on changes. New snapshots must restore to the recorded manifest. This is deliberately more I/O-intensive than metadata-only checks. It may need temporary space equal to the full vault, including when exporting a small selection. No guarantee of atomic capture of simultaneous edits.
 
-Finite retention dry-run for explicit IDs in the pinned engine emits an empty JSON response. The implementation instead qualifies the exact plain stdout grammar, resolves each reported short identifier uniquely to a live full ID, verifies the eligible set, then forgets only those IDs. No generic delete or automatic prune. The Windows test gate remains open.
+Finite retention dry-run for explicit IDs in the pinned engine emits an empty JSON response. The implementation instead qualifies the exact plain stdout grammar, resolves each reported short identifier uniquely to a live full ID, verifies the eligible set, then forgets only those IDs. No generic delete or automatic prune. The basic Windows synthetic retention tests passed; extended destructive-operation gates remain open.
 
 ### Known limitations / release blockers
 
-- Windows native GUI flow, named pipe ACL, DPAPI, source identity and reparse-point behavior, real startup/resume, long-path and installer upgrade qualification remain untested. A signed installer has **not** been produced.
+- Basic Windows native-window launch/close/reopen and named-pipe and DPAPI acceptance passed. Full interactive GUI control flow, named pipe ACL hardening, reparse-point/volume identity behavior, real login startup/sleep/resume, long-path and installer upgrade qualification remain open. A signed installer has **not** been produced.
 - Linux native Obsidian download was successfully extracted, but the sandbox denied starting a private X server, and native Obsidian could not launch. No real Obsidian UI success claim.
 - No tray icon or OS notification implementation yet; closing the window leaves the agent running when the OS supports IPC. No 24-hour service test or seven-day pilot.
 - UI uses a simpler unified diff; safe raster preview, calendar filters, incremental tree paging, large-history scalability, full same-user Windows ACL hardening, robust idempotency/request deduplication, and adaptive streaming output still need implementation.
